@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { gsap, useGSAP } from '../gsap'
-import { socials, TURNSTILE_SITE_KEY } from '../content'
+import { socials, TURNSTILE_SITE_KEY, type ContactError } from '../content'
 import { useLang } from '../i18n'
 import type { LiveStatus } from '../live'
 import { Hanging } from './Hanging'
+import { PrivacyLink } from './PrivacyLink'
 import { SectionHeader } from './SectionHeader'
 import { SocialIcon } from './SocialIcon'
 
@@ -72,12 +73,12 @@ export function Contact({ live }: { live: LiveStatus }) {
           token: String(form.get('cf-turnstile-response') ?? ''),
         }),
       })
-      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string }
+      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean; code?: ContactError }
       if (res.ok && String(data.success) === 'true') {
         formEl.reset()
         setStatus({ state: 'sent' })
       } else {
-        setStatus({ state: 'error', note: data.message || c.failed })
+        setStatus({ state: 'error', note: (data.code && c.errors[data.code]) || c.failed })
       }
     } catch {
       setStatus({ state: 'error', note: c.offline })
@@ -127,6 +128,12 @@ export function Contact({ live }: { live: LiveStatus }) {
           </button>
           {status.state === 'sent' && <p className="text-center text-sm font-semibold text-green-600">{c.sentNote}</p>}
           {status.state === 'error' && <p className="text-center text-sm font-semibold text-accent">{status.note}</p>}
+          <p className="text-center text-xs font-medium text-mute">
+            {c.privacyNote}{' '}
+            <a href="/privacy/" className="underline underline-offset-4 transition-colors hover:text-accent">
+              {t.privacy.link}
+            </a>
+          </p>
         </form>
       </div>
 
@@ -158,6 +165,8 @@ export function Contact({ live }: { live: LiveStatus }) {
           })}
         </div>
       </div>
+
+      <PrivacyLink className="relative z-10 mt-12" />
     </section>
   )
 }

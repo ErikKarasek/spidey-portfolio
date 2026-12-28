@@ -30,6 +30,8 @@ const api: Plugin = {
 
 // One built page per case study, on top of the portfolio itself.
 const STUDIES = ['nexus-grind', 'lol-stats', 'monster-watch', 'job-tracker', 'subscriptions', 'automation', 'wisp', 'wisp-buddy']
+// Everything built besides the portfolio itself.
+const PAGES = [...STUDIES, 'privacy']
 
 // Everything the page is allowed to talk to. Adding a new outside service (an embed, an API, a CDN)
 // means adding its origin here, or the browser will quietly block it.
@@ -58,7 +60,7 @@ const securityHeaders: Plugin = {
   apply: 'build',
   closeBundle() {
     const hashes = new Set<string>()
-    for (const page of ['dist/index.html', 'dist/404.html', ...STUDIES.map((slug) => `dist/${slug}/index.html`)]) {
+    for (const page of ['dist/index.html', 'dist/404.html', ...PAGES.map((slug) => `dist/${slug}/index.html`)]) {
       const html = readFileSync(page, 'utf8')
       for (const [, body] of html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>([\s\S]*?)<\/script>/g)) {
         hashes.add(`'sha256-${createHash('sha256').update(body).digest('base64')}'`)
@@ -123,6 +125,7 @@ const llmsTxt: Plugin = {
       '## Dokumenty',
       `- [Životopis (PDF, česky)](${link(cs.hero.cvHref)})`,
       `- [Resume (PDF, English)](${link(content.en.hero.cvHref)})`,
+      `- [Ochrana soukromí](${link('/privacy/')})`,
       `- [Zdrojový kód webu](${REPO})`,
       '',
       '## Optional',
@@ -137,6 +140,6 @@ const llmsTxt: Plugin = {
 export default defineConfig({
   plugins: [react(), tailwindcss(), api, securityHeaders, llmsTxt],
   server: { port: 5190 },
-  // The portfolio plus one page per case study (/nexus-grind/, /lol-stats/, /monster-watch/).
-  build: { rollupOptions: { input: { main: 'index.html', ...Object.fromEntries(STUDIES.map((slug) => [slug, `${slug}/index.html`])) } } },
+  // The portfolio, one page per case study (/nexus-grind/, /lol-stats/...) and /privacy/.
+  build: { rollupOptions: { input: { main: 'index.html', ...Object.fromEntries(PAGES.map((slug) => [slug, `${slug}/index.html`])) } } },
 })
