@@ -1,9 +1,9 @@
-// Renders the project-card thumbnails for the three projects that have no screens worth shooting:
-// nerv (its HUD), sklep (a REPL session) and odnuly (a training run). 1000x620 WebP, the size every
+// Renders the project-card thumbnails for the projects that have no screens worth shooting:
+// Clutch (its HUD), Rust SQL Engine (a psql session), Tiny LM (its score) and Kick Clips (chat to clip). 1000x620 WebP, the size every
 // other card in public/img/projects uses.
-// Usage: node scripts/build-project-art.mjs [nerv|sklep|odnuly]   (needs Google Chrome; set CHROME to override)
+// Usage: node scripts/build-project-art.mjs [clutch|rust-sql-engine|tiny-lm|kick-clips]   (needs Google Chrome; set CHROME to override)
 //
-// The text in each picture is copied from the project's own README, so the numbers on the card are
+// The text in each picture is copied from the project's own README or a real run, so the numbers on the card are
 // the numbers those projects actually printed. Nothing here is invented for the sake of a nicer shot.
 import { readFileSync, writeFileSync } from 'node:fs'
 import puppeteer from 'puppeteer-core'
@@ -37,78 +37,76 @@ const base = `
   .y { color: #e3b341 }
 `
 
-// ---------------------------------------------------------------- sklep
+// ---------------------------------------------------------------- Rust SQL Engine
 
-// The session from sklep's README: a pager and a B-tree, a hundred thousand keys, three page reads.
-// A card is read at 390 px wide first and opened second, so the number leads and the terminal backs it up.
-const sklep = `<!doctype html><html><head><meta charset="utf-8"><style>${base}
+// A real session: the stock psql client connected to the server (`psql -d shop`), output as it printed.
+// A card is read at 390 px wide first and opened second, so one word leads and the terminal backs it up.
+const rustSqlEngine = `<!doctype html><html><head><meta charset="utf-8"><style>${base}
   body { background: radial-gradient(110% 80% at 12% 10%, #16222e 0%, #0b0f14 60%) }
-  .wrap { padding: 28px 34px; height: ${H}px; display: flex; flex-direction: column; gap: 22px }
+  .wrap { padding: 28px 34px; height: ${H}px; display: flex; flex-direction: column; justify-content: center; gap: 22px }
   h1 { font-size: 24px; font-weight: 800; letter-spacing: -.01em }
   h1 span { color: #6b7f94; font-weight: 500; font-size: 16px; margin-left: 12px }
   .row { display: flex; gap: 26px; align-items: center }
-  .hero { width: 400px }
-  .big { font-size: 190px; line-height: .82; font-weight: 900; letter-spacing: -.05em; color: #ef4444 }
-  .cap { margin-top: 14px; font-size: 21px; font-weight: 600; line-height: 1.3; color: #e8eef4 }
+  .hero { width: 330px }
+  .big { font-size: 128px; line-height: .9; font-weight: 900; letter-spacing: -.05em; color: #ef4444 }
+  .cap { margin-top: 22px; font-size: 21px; font-weight: 600; line-height: 1.3; color: #e8eef4 }
   .sub { margin-top: 8px; font-size: 16px; color: #7f91a4; line-height: 1.4 }
   .win { flex: 1 }
-  .body { font-size: 14px; line-height: 1.8 }
+  .body { font-size: 14px; line-height: 1.72 }
   .road { display: flex; gap: 8px; flex-wrap: wrap; font-family: ui-monospace, Menlo, monospace; font-size: 13px }
   .road span { border-radius: 6px; padding: 5px 10px; border: 1px solid #1d2733; color: #6b7f94 }
   .road span.on { border-color: rgb(127 212 138 / 0.45); color: #7fd48a }
 </style></head><body><div class="wrap">
-  <h1>sklep<span>databáze a SQL server od nuly v Rustu, bez závislostí</span></h1>
+  <h1>Rust SQL Engine<span>databáze a SQL server od nuly v Rustu, bez závislostí</span></h1>
   <div class="row">
     <div class="hero">
-      <div class="big">3</div>
-      <div class="cap">čtení stránky na jeden klíč</div>
-      <div class="sub">ať jich je ve stromu deset, nebo sto tisíc</div>
+      <div class="big">psql</div>
+      <div class="cap">se připojí, jako by to byl Postgres</div>
+      <div class="sub">server mluví jeho protokolem</div>
     </div>
     <div class="win">
-      <div class="bar"><i class="dot r"></i><i class="dot"></i><i class="dot"></i><b>cargo run --release · sklep.sklep</b></div>
-      <div class="body"><span class="p">&gt;</span> .bench 100000
-<span class="d">100000 inserts in 4.65s (21489/s)</span>
-<span class="p">&gt;</span> .stats
-height          <span class="c">3</span>
-entries         100003
-pages per level [1, 4, 552]
-leaf fill       53%
-<span class="p">&gt;</span> .verify
-<span class="g">the tree holds: sorted, in bounds,</span>
-<span class="g">all leaves level</span></div>
+      <div class="bar"><i class="dot r"></i><i class="dot"></i><i class="dot"></i><b>psql -h 127.0.0.1 -d shop</b></div>
+      <div class="body"><span class="p">shop=&gt;</span> select kraj, count(*),
+<span class="d">shop-&gt;</span>   round(avg(cena), 2) as prumer
+<span class="d">shop-&gt;</span> from zbozi group by kraj
+<span class="d">shop-&gt;</span> order by count(*) desc;
+ kraj | count(*) | prumer
+------+----------+--------
+ JM   |        <span class="c">2</span> |  <span class="c">41.75</span>
+ MS   |        <span class="c">1</span> |  <span class="c">120.0</span>
+<span class="g">(2 rows)</span></div>
     </div>
   </div>
   <div class="road">
-    <span class="on">✓ stránkovaný soubor</span><span class="on">✓ B-strom</span><span>cache stránek</span><span>log a transakce</span><span>SQL</span><span>protokol Postgresu</span>
+    <span class="on">✓ B-strom</span><span class="on">✓ log a transakce</span><span class="on">✓ indexy</span><span class="on">✓ JOIN a GROUP BY</span><span class="on">✓ plánovač podle statistik</span><span class="on">✓ čtení nečeká na zápis</span>
   </div>
 </div></body></html>`
 
-// ---------------------------------------------------------------- odnuly
+// ---------------------------------------------------------------- Tiny LM
 
-// Bits per byte against the usual compressors, straight out of odnuly's README, plus the same
+// Bits per byte on the same held-out bytes of code, straight out of the project's README, plus the same
 // sentence shredded by a real 200k tokenizer in both languages.
 const BPB = [
-  ['gzip -9', 2.398, '#3b4a5a'],
-  ['bzip2 -9', 1.961, '#3b4a5a'],
-  ['odnuly 11M', 1.947, '#ef4444'],
-  ['xz -9', 1.792, '#3b4a5a'],
+  ['gzip -9', 2.42, '#3b4a5a'],
+  ['xz -9', 2.1, '#3b4a5a'],
+  ['Tiny LM', 1.452, '#ef4444'],
 ]
 const bars = BPB.map(([name, v, c]) => `
   <div class="brow">
     <span class="bn">${name}</span>
     <span class="btrack"><span class="bfill" style="width: ${(v / 2.5) * 100}%; background: ${c}"></span></span>
-    <span class="bv"${c === '#ef4444' ? ' style="color:#ef4444"' : ''}>${String(v).replace('.', ',')}</span>
+    <span class="bv"${c === '#ef4444' ? ' style="color:#ef4444"' : ''}>${v.toFixed(2).replace('.', ',')}</span>
   </div>`).join('')
 
-const odnuly = `<!doctype html><html><head><meta charset="utf-8"><style>${base}
+const tinyLm = `<!doctype html><html><head><meta charset="utf-8"><style>${base}
   body { background: radial-gradient(110% 80% at 88% 10%, #1d1820 0%, #0b0f14 60%) }
-  .wrap { padding: 28px 34px; height: ${H}px; display: flex; flex-direction: column; gap: 20px }
+  .wrap { padding: 28px 34px; height: ${H}px; display: flex; flex-direction: column; justify-content: center; gap: 20px }
   h1 { font-size: 24px; font-weight: 800; letter-spacing: -.01em }
   h1 span { color: #6b7f94; font-weight: 500; font-size: 16px; margin-left: 12px }
   .row { display: flex; gap: 26px; align-items: stretch }
   .hero { width: 390px }
   .big { font-size: 112px; line-height: .86; font-weight: 900; letter-spacing: -.04em; color: #ef4444 }
-  .cap { margin-top: 10px; font-size: 21px; font-weight: 600; line-height: 1.3 }
+  .cap { margin-top: 20px; font-size: 21px; font-weight: 600; line-height: 1.3 }
   .sub { margin-top: 6px; font-size: 16px; color: #7f91a4; line-height: 1.4 }
   .bars { margin-top: 20px }
   .brow { display: flex; align-items: center; gap: 10px; margin-bottom: 7px;
@@ -128,12 +126,12 @@ const odnuly = `<!doctype html><html><head><meta charset="utf-8"><style>${base}
   .facts { display: flex; gap: 9px; font-family: ui-monospace, Menlo, monospace; font-size: 13px }
   .facts span { border-radius: 6px; padding: 5px 10px; border: 1px solid #1d2733; color: #6b7f94 }
 </style></head><body><div class="wrap">
-  <h1>odnuly<span>jazykový model od nuly, natrénovaný na mých vlastních repozitářích</span></h1>
+  <h1>Tiny LM<span>jazykový model od nuly, bez stažených vah a bez API</span></h1>
   <div class="row">
     <div class="hero">
-      <div class="big">1,947</div>
+      <div class="big">1,445</div>
       <div class="cap">bitu na bajt</div>
-      <div class="sub">11 milionů parametrů, 4,2 MB mého textu, a o fous míň než bzip2</div>
+      <div class="sub">nejlepší běh, 11 milionů parametrů. Na mém kódu poráží gzip i xz:</div>
       <div class="bars">${bars}</div>
     </div>
     <div class="tok">
@@ -146,13 +144,13 @@ const odnuly = `<!doctype html><html><head><meta charset="utf-8"><style>${base}
     </div>
   </div>
   <div class="facts">
-    <span>0 stažených vah</span><span>vlastní BPE</span><span>12 000 kroků na M-čipu</span><span>trénink přes noc</span>
+    <span>0 stažených vah</span><span>vlastní BPE</span><span>1024 tokenů ve slovníku</span><span>12 000 kroků na M-čipu</span>
   </div>
 </div></body></html>`
 
-// ---------------------------------------------------------------- nerv
+// ---------------------------------------------------------------- Clutch
 
-// The HUD as Sources/nerv/HUDWindow.swift draws it: grid, cyan skeleton, magenta index tip, the mode
+// The HUD as HUDWindow.swift draws it: grid, cyan skeleton, magenta index tip, the mode
 // and the raw numbers it decided on. The hand below is the pointing pose the panel is reading.
 const CYAN = '#00f2f2'
 const MAGENTA = '#ff2e9e'
@@ -196,7 +194,7 @@ const skeleton = `<svg width="${SW}" height="${SH}" viewBox="0 0 ${SW} ${SH}">
     `<circle cx="${x}" cy="${y}" r="5" fill="${isIndex ? MAGENTA : CYAN}" filter="url(#glow)"/>`).join('')}
 </svg>`
 
-const nerv = `<!doctype html><html><head><meta charset="utf-8"><style>${base}
+const clutch = `<!doctype html><html><head><meta charset="utf-8"><style>${base}
   body { background: radial-gradient(120% 90% at 78% 12%, #16222e 0%, #0b0f14 62%) }
   .wrap { padding: 26px 30px 0; height: ${H}px; display: flex; flex-direction: column }
   h1 { font-size: 21px; font-weight: 800; letter-spacing: -.01em }
@@ -212,7 +210,7 @@ const nerv = `<!doctype html><html><head><meta charset="utf-8"><style>${base}
           font-size: 14px; color: #9eadbc; display: flex; justify-content: space-between }
   .nums i { font-style: normal; color: #e3b341 }
 </style></head><body><div class="wrap">
-  <h1>nerv<span>ovládání Macu rukou před kamerou, nativně a bez připojení</span></h1>
+  <h1>Clutch<span>ovládání Macu rukou před kamerou, nativně a bez připojení</span></h1>
   <div class="stage"><div class="hud">
     ${skeleton}
     <div class="read"><span class="mode">KURZOR</span></div>
@@ -221,9 +219,41 @@ const nerv = `<!doctype html><html><head><meta charset="utf-8"><style>${base}
   </div></div>
 </div></body></html>`
 
+// ---------------------------------------------------------------- Kick Clips
+
+// The chat command on the left, a frame of a clip it really made on the right (scripts/art).
+const FRAME = `data:image/webp;base64,${readFileSync('scripts/art/kick-clip-frame.webp').toString('base64')}`
+
+const kickClips = `<!doctype html><html><head><meta charset="utf-8"><style>${base}
+  body { background: radial-gradient(110% 90% at 85% 20%, #16240f 0%, #0b0f14 60%) }
+  .wrap { padding: 28px 34px; height: ${H}px; display: flex; gap: 40px; align-items: center }
+  .left { flex: 1 }
+  h1 { font-size: 24px; font-weight: 800; letter-spacing: -.01em }
+  .big { margin-top: 26px; font: 800 118px/1 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: -.06em; color: #53fc18 }
+  .cap { margin-top: 16px; font-size: 24px; font-weight: 600; line-height: 1.3 }
+  .steps { margin-top: 26px; display: grid; gap: 10px; font-size: 17px; color: #a9b8c7 }
+  .steps div { display: flex; align-items: center; gap: 12px }
+  .steps i { width: 9px; height: 9px; border-radius: 50%; background: #53fc18; flex: none }
+  .phone { height: 500px; aspect-ratio: 9 / 16; border-radius: 26px; border: 5px solid #1d2733; overflow: hidden;
+           box-shadow: 0 24px 60px rgb(0 0 0 / 0.55) }
+  .phone img { display: block; width: 100%; height: 100%; object-fit: cover }
+</style></head><body><div class="wrap">
+  <div class="left">
+    <h1>Kick Clips</h1>
+    <div class="big">!clip</div>
+    <div class="cap">Zpráva v chatu a za pár minut<br>je z toho hotové krátké video.</div>
+    <div class="steps">
+      <div><i></i>poslední minuty streamu má pořád po ruce</div>
+      <div><i></i>střih na výšku, titulky a název</div>
+      <div><i></i>ven jde až po schválení ve Wisp Studiu</div>
+    </div>
+  </div>
+  <div class="phone"><img src="${FRAME}" alt=""></div>
+</div></body></html>`
+
 // ----------------------------------------------------------------
 
-const cards = { sklep, odnuly, nerv }
+const cards = { 'rust-sql-engine': rustSqlEngine, 'tiny-lm': tinyLm, clutch, 'kick-clips': kickClips }
 const only = process.argv[2]
 const browser = await puppeteer.launch({ executablePath: CHROME, args: ['--force-device-scale-factor=1'] })
 
