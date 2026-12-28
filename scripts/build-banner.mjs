@@ -24,7 +24,7 @@ const THEMES = {
   light: { bg: '#fdfdfd', bg2: '#f1f2f4', ink: '#111113', mute: '#52525b', accent: '#a31515', web: 0.06, line: 'rgb(0 0 0 / 0.1)' },
 }
 
-const TAGS = ['React', 'TypeScript', 'React Native', 'Cloudflare', 'Tauri']
+const TAGS = ['AI agenti', 'TypeScript', 'React', 'Python', 'Cloudflare']
 
 const html = (t) => `<!doctype html><html><head><meta charset="utf-8"><style>
   @font-face { font-family: Outfit; src: url(${OUTFIT}) format('woff2'); font-weight: 100 900; font-display: block }
@@ -62,7 +62,7 @@ const html = (t) => `<!doctype html><html><head><meta charset="utf-8"><style>
   <img class="web-2" src="${WEB}" alt="">
   <div class="wrap">
     <h1>Erik Kar&aacute;sek</h1>
-    <div class="role"><span class="dot"></span><b>Full-stack v&yacute;voj&aacute;&#345;</b></div>
+    <div class="role"><span class="dot"></span><b>V&yacute;voj&aacute;&#345; AI automatizac&iacute; a aplikac&iacute;</b></div>
     <div class="tags">${TAGS.map((x) => `<span>${x}</span>`).join('')}</div>
   </div>
   <div class="site"><i></i>erikkarasek.cz</div>
