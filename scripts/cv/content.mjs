@@ -112,11 +112,18 @@ export const cv = {
         ],
       },
       {
+        name: 'Wisp Studio',
+        when: '2026',
+        points: [
+          'Správa krátkých videí pro víc účtů: střih, titulky a vydání na YouTube, TikTok a Instagram. Claude navrhne název, schvaluju já. Tauri, React, Python, SQLite, ffmpeg. Klipy ze streamů dodává Kick Clips (Python, whisper.cpp).',
+        ],
+      },
+      {
         name: 'Od nuly: jazykový model a databáze',
         when: '2026',
         points: [
-          'Vlastní jazykový model v PyTorchi, bez stažených vah a bez API, natrénovaný jen na textu z mých repozitářů: 11 milionů parametrů, 1,947 bitu na bajt (o fous lepší než bzip2). Cestou jsem změřil, proč čeština stojí skoro dvakrát víc tokenů než angličtina.',
-          'Vlastní databáze v Rustu bez jediné knihovny: soubor rozdělený na stránky a B-strom nad nimi, sto tisíc klíčů a kterýkoli najde na tři čtení stránky. Další na řadě je cache stránek, transakce a SQL.',
+          'Vlastní jazykový model v PyTorchi, bez stažených vah a bez API: 11 milionů parametrů, 1,491 bitu na bajt jen na textu z mých repozitářů a 1,445 s přidaným open source kódem.',
+          'Vlastní databáze a SQL server v Rustu bez jediné knihovny: připojí se k ní psql, umí transakce, indexy, JOIN i GROUP BY a čtení nečeká na zápis. Kterýkoli ze sta tisíc klíčů najde na tři čtení stránky.',
         ],
       },
       {
@@ -125,7 +132,7 @@ export const cv = {
         link: 'github.com/ErikKarasek/nexus-grind-releases',
         study: 'erikkarasek.cz/nexus-grind',
         points: [
-          'Cross-platform produktivní tracker (úkoly, návyky, projekty, spánek/wellness) s gamifikovaným companion stromem a AI Coachem.',
+          'Cross-platform produktivní tracker (úkoly, návyky, projekty, spánek/wellness) s companion stromem a AI Coachem.',
           'Desktop (React + Tauri) i mobil (React Native / Expo) nad sdílenou logikou s unit testy; local-first s volitelným syncem přes Supabase, CI/CD buildí Windows installer, macOS app i Android APK.',
         ],
       },
@@ -254,11 +261,18 @@ export const cv = {
         ],
       },
       {
+        name: 'Wisp Studio',
+        when: '2026',
+        points: [
+          'Short videos for several accounts: cutting, captions, publishing to YouTube, TikTok and Instagram. Claude suggests titles, I approve. Tauri, React, Python, SQLite, ffmpeg. Kick Clips (Python, whisper.cpp) feeds it clips from my streams.',
+        ],
+      },
+      {
         name: 'From scratch: a language model and a database',
         when: '2026',
         points: [
-          'My own language model in PyTorch, no downloaded weights and no API, trained only on text from my repositories: 11 million parameters, 1.947 bits per byte (just past bzip2). Along the way I measured why Czech costs almost twice as many tokens as English.',
-          'My own database in Rust with no dependencies: a file cut into pages and a B-tree over them, a hundred thousand keys and any one found in three page reads. A buffer pool, transactions and SQL come next.',
+          'My own language model in PyTorch, no downloaded weights and no API: 11 million parameters, 1.491 bits per byte on text from my repositories alone and 1.445 with open source code mixed in.',
+          'My own database and SQL server in Rust with no dependencies: psql connects to it, it has transactions, indexes, JOIN and GROUP BY, and reads do not wait for a write. Any one of a hundred thousand keys is found in three page reads.',
         ],
       },
       {
@@ -267,7 +281,7 @@ export const cv = {
         link: 'github.com/ErikKarasek/nexus-grind-releases',
         study: 'erikkarasek.cz/nexus-grind',
         points: [
-          'Cross-platform productivity tracker (tasks, habits, projects, sleep/wellness) with a gamified companion tree and an AI Coach.',
+          'Cross-platform productivity tracker (tasks, habits, projects, sleep/wellness) with a companion tree and an AI Coach.',
           'Desktop (React + Tauri) and mobile (React Native / Expo) over shared logic with unit tests; local-first with optional Supabase sync, CI/CD builds the Windows installer, macOS app and Android APK.',
         ],
       },

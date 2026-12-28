@@ -15,8 +15,8 @@ npm run deploy     # build, then wrangler pages deploy
 - A chat about me in `src/chat/`, answered by Cloudflare Workers AI (`@cf/mistralai/mistral-small-3.1-24b-instruct`) over a hand-written knowledge file. Its neuron budget is shared with the Job Tracker, so a quiet quota here is not a bug.
 - Cloudflare Pages Functions in `functions/api/`: the chat, the contact form, what I am listening to and a YouTube feed.
 - `npm run cv` and `npm run cv:docx` build the résumé from the same content the site uses; the result is in `cv-docx/`.
-- `npm run banner` renders the GitHub profile banner, and `npm run art` re-renders the three project
-  thumbnails that are drawn rather than screenshotted (nerv, sklep, odnuly).
+- `npm run banner` renders the GitHub profile banner, and `npm run art` re-renders the project
+  thumbnails that are drawn rather than screenshotted (Clutch, Rust SQL Engine, Tiny LM, Kick Clips).
 
 ## Images
 

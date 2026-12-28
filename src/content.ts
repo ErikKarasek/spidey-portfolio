@@ -1,7 +1,7 @@
 // Every piece of the site's copy in both languages. Edit anything here and the components stay as they are.
 
 export type Lang = 'cs' | 'en'
-export type SocialId = 'twitch' | 'kick' | 'youtube' | 'tiktok' | 'instagram' | 'donate'
+export type SocialId = 'linkedin' | 'twitch' | 'kick' | 'youtube' | 'tiktok' | 'instagram' | 'donate'
 
 // Cloudflare Turnstile (spam protection for the contact form): the *site* key. The matching secret
 // belongs in the Pages project (`npx wrangler pages secret put TURNSTILE_SECRET --project-name
@@ -18,8 +18,9 @@ export const profile = {
   stack: ['React', 'TypeScript', 'Tauri', 'React Native', 'Supabase', 'Node.js'],
 }
 
-// From linktr.ee/erickos007. `live` = which platform shows LIVE while a stream is running.
+// LinkedIn first, the rest from linktr.ee/erickos007. `live` = which platform shows LIVE while a stream is running.
 export const socials: { id: SocialId; label: string; href: string; live?: 'twitch' | 'kick' }[] = [
+  { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/erikkarasek' },
   { id: 'kick', label: 'Kick', href: 'https://kick.com/erickos007', live: 'kick' },
   { id: 'twitch', label: 'Twitch', href: 'https://www.twitch.tv/erickos007', live: 'twitch' },
   { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/channel/UCLxpYwapavqjQy9vtq5KM3g' },
@@ -117,7 +118,7 @@ export const content: Record<Lang, Content> = {
   cs: {
     meta: {
       title: 'Erik Karásek | junior vývojář, AI automatizace',
-      description: 'Portfolio Erika Karáska. Appky pro počítač, mobil i web. Třináct vlastních projektů v Reactu, TypeScriptu, Rustu a na Cloudflare, u většiny i popis, jak vznikly.',
+      description: 'Portfolio Erika Karáska. Appky pro počítač, mobil i web. Patnáct vlastních projektů v Reactu, TypeScriptu, Rustu a na Cloudflare, u většiny i popis, jak vznikly.',
     },
     nav: { about: 'O mně', experience: 'Zkušenosti', skills: 'Dovednosti', projects: 'Projekty', contact: 'Kontakt', symbiote: 'Symbiote mode', menu: 'Menu', soundOn: 'Vypnout zvuk', soundOff: 'Zapnout zvuk' },
     loader: 'Nasazuju masku',
@@ -179,6 +180,20 @@ export const content: Record<Lang, Content> = {
           study: '/wisp/',
         },
         {
+          title: 'Wisp Studio',
+          description:
+            'Jedno místo pro správu několika účtů s krátkými videi. Video tam zkontroluju, sestříhám, otitulkuju a pošlu na YouTube, TikTok nebo Instagram. Claude navrhne název, popisek i náhled a video ohodnotí, ale schvaluju já, klidně z Telegramu. Montáže umí stříhat do rytmu hudby. Sleduje zhlédnutí a jednou týdně pošle přehled, co fungovalo.',
+          tags: ['Tauri', 'React', 'Python', 'SQLite', 'ffmpeg', 'Claude'],
+          image: `${IMG}/wisp-studio.webp`,
+        },
+        {
+          title: 'Kick Clips',
+          description:
+            'Dělá z mých streamů na Kicku hotová krátká videa. Když někdo v chatu napíše !clip, během pár minut je z toho vertikální video s titulky. V Overwatch umí poznat víc zásahů za sebou rovnou z obrazu a udělat klip i bez příkazu. Nic nejde ven samo, klipy čekají na schválení ve Wisp Studiu.',
+          tags: ['Python', 'ffmpeg', 'whisper.cpp', 'Claude'],
+          image: `${IMG}/kick-clips.webp`,
+        },
+        {
           title: 'Wisp Buddy',
           description:
             'Postavička z rodiny Wispu, která mi žije na ploše Macu. Chodí po spodku obrazovky, vyskakuje na okna a veze se s nimi, dá se chytit a hodit. Povídá si se mnou přes Gemini, pamatuje si připomínky, které mi přijdou i na telefon, a když mi běží Wisp, hlásí, co dělají agenti.',
@@ -197,25 +212,25 @@ export const content: Record<Lang, Content> = {
           study: '/nexus-grind/',
         },
         {
-          title: 'nerv',
+          title: 'Clutch',
           description:
             'Ovládání Macu holou rukou před kamerou. Ukazovák vede kurzor, štípnutí palcem a ukazovákem klikne, plochá dlaň scrolluje a mávnutí přepne plochu. Sledování ruky počítá sám Mac přes Vision, takže se nic nestahuje, nic neposílá ven a nepotřebuje to žádný účet. V rohu obrazovky je malý panel s kostrou ruky a čísly, podle kterých se appka rozhodla.',
           tags: ['Swift', 'Vision', 'macOS', 'CoreGraphics'],
-          image: `${IMG}/nerv.webp`,
+          image: `${IMG}/clutch.webp`,
         },
         {
-          title: 'sklep',
+          title: 'Rust SQL Engine',
           description:
-            'Vlastní databáze a SQL server psaný od nuly v Rustu, bez jediné knihovny. Chtěl jsem vidět dovnitř věci, nad kterou mám postavenou většinu projektů. Zatím umí soubor rozsekaný na stránky a B-strom nad nimi: sto tisíc klíčů a najít kterýkoli z nich stojí tři čtení stránky. Dál je v plánu cache stránek, transakce s logem, SQL a nakonec protokol Postgresu, aby se k tomu připojilo psql.',
-          tags: ['Rust', 'B-tree', 'Pager', 'SQL'],
-          image: `${IMG}/sklep.webp`,
+            'Vlastní databáze a SQL server napsaný od nuly v Rustu, bez jediné knihovny. Chtěl jsem vidět dovnitř věci, nad kterou mám postavenou většinu projektů. Mluví protokolem Postgresu, takže se k ní připojí normální psql. Umí transakce s logem, indexy, JOIN i GROUP BY, a plánovač si vybírá cestu podle statistik. Kdo čte, nečeká na toho, kdo zapisuje. Najít jeden klíč ze sta tisíc stojí tři čtení stránky.',
+          tags: ['Rust', 'SQL', 'B-tree', 'Postgres protocol'],
+          image: `${IMG}/rust-sql-engine.webp`,
         },
         {
-          title: 'odnuly',
+          title: 'Tiny LM',
           description:
-            'Jazykový model napsaný od nuly a natrénovaný jenom na textu z mých vlastních repozitářů. Žádné stažené váhy, žádné API, jen PyTorch. Nejlepší běh má 11 milionů parametrů a 1,947 bitu na bajt, čímž o fous přeskočil bzip2. Cestou se dalo změřit, proč čeština stojí skoro dvakrát víc tokenů než angličtina, a že za to nemůže jazyk, ale rozpočet slovníku.',
+            'Malý jazykový model napsaný od nuly. Žádné stažené váhy, žádné API, jen PyTorch. Má 11 milionů parametrů. Jen na textu z mých repozitářů se dostal na 1,491 bitu na bajt, s přidaným cizím open source kódem na 1,445. Cestou jsem našel dvě chyby ve vlastním měření a čísla opravil. A změřil jsem, proč čeština stojí skoro dvakrát víc tokenů než angličtina: nemůže za to jazyk, ale rozpočet slovníku.',
           tags: ['Python', 'PyTorch', 'Transformer', 'BPE'],
-          image: `${IMG}/odnuly.webp`,
+          image: `${IMG}/tiny-lm.webp`,
         },
         {
           title: 'LoL Stats',
@@ -326,7 +341,7 @@ export const content: Record<Lang, Content> = {
   en: {
     meta: {
       title: 'Erik Karásek | junior developer, AI automation',
-      description: "Erik Karásek's portfolio. Desktop, mobile and web apps. Thirteen projects of my own in React, TypeScript, Rust and on Cloudflare, most with a write-up of how they were built.",
+      description: "Erik Karásek's portfolio. Desktop, mobile and web apps. Fifteen projects of my own in React, TypeScript, Rust and on Cloudflare, most with a write-up of how they were built.",
     },
     nav: { about: 'About', experience: 'Experience', skills: 'Skills', projects: 'Projects', contact: 'Contact', symbiote: 'Symbiote mode', menu: 'Menu', soundOn: 'Mute sound', soundOff: 'Turn sound on' },
     loader: 'Suiting up',
@@ -388,6 +403,20 @@ export const content: Record<Lang, Content> = {
           study: '/wisp/',
         },
         {
+          title: 'Wisp Studio',
+          description:
+            'One place to run several short-video accounts. I review a video there, cut it, caption it and send it to YouTube, TikTok or Instagram. Claude suggests the title, caption and cover and scores the video, but I approve it, from Telegram if I like. It can cut montages to the beat. It tracks views and sends a weekly summary of what worked.',
+          tags: ['Tauri', 'React', 'Python', 'SQLite', 'ffmpeg', 'Claude'],
+          image: `${IMG}/wisp-studio.webp`,
+        },
+        {
+          title: 'Kick Clips',
+          description:
+            'Turns my Kick streams into finished short videos. When someone types !clip in the chat, a vertical video with captions is ready within minutes. In Overwatch it can spot a run of kills from the picture and make the clip without being asked. Nothing goes out by itself: clips wait for approval in Wisp Studio.',
+          tags: ['Python', 'ffmpeg', 'whisper.cpp', 'Claude'],
+          image: `${IMG}/kick-clips.webp`,
+        },
+        {
           title: 'Wisp Buddy',
           description:
             'A character from Wisp\'s family that lives on my Mac\'s desktop. It walks along the bottom of the screen, jumps onto windows and rides along with them, and can be picked up and thrown. It chats through Gemini, keeps reminders that reach my phone too, and when Wisp runs it tells me what the agents are doing.',
@@ -406,25 +435,25 @@ export const content: Record<Lang, Content> = {
           study: '/nexus-grind/',
         },
         {
-          title: 'nerv',
+          title: 'Clutch',
           description:
             'Controlling a Mac with a bare hand in front of the webcam. The index finger moves the cursor, a thumb-and-index pinch clicks, a flat hand scrolls and a sideways flick switches desktop. The Mac does the hand tracking itself through Vision, so nothing is downloaded, nothing leaves the machine and no account is needed. A small panel in the corner shows the skeleton it sees and the numbers behind each decision.',
           tags: ['Swift', 'Vision', 'macOS', 'CoreGraphics'],
-          image: `${IMG}/nerv.webp`,
+          image: `${IMG}/clutch.webp`,
         },
         {
-          title: 'sklep',
+          title: 'Rust SQL Engine',
           description:
-            'A database and SQL server written from scratch in Rust, with no dependencies at all. I wanted to see inside the thing most of my projects are built on top of. So far it has a file cut into pages and a B-tree over them: a hundred thousand keys, and finding any one of them costs three page reads. A buffer pool, transactions with a log, SQL and finally the Postgres wire protocol, so psql can connect to it, are next.',
-          tags: ['Rust', 'B-tree', 'Pager', 'SQL'],
-          image: `${IMG}/sklep.webp`,
+            'A database and SQL server written from scratch in Rust, with no dependencies at all. I wanted to see inside the thing most of my projects are built on top of. It speaks the Postgres wire protocol, so a regular psql connects to it. It has transactions with a log, indexes, JOIN and GROUP BY, and a planner that picks its path from statistics. Readers do not wait for a writer. Finding one key out of a hundred thousand costs three page reads.',
+          tags: ['Rust', 'SQL', 'B-tree', 'Postgres protocol'],
+          image: `${IMG}/rust-sql-engine.webp`,
         },
         {
-          title: 'odnuly',
+          title: 'Tiny LM',
           description:
-            'A language model written from scratch and trained only on text from my own repositories. No downloaded weights, no API, just PyTorch. The best run has 11 million parameters and 1.947 bits per byte, which edges past bzip2. Along the way it measured why Czech costs almost twice as many tokens as English, and that the language is not to blame: the vocabulary budget is.',
+            'A small language model written from scratch. No downloaded weights, no API, just PyTorch. It has 11 million parameters. On text from my own repositories alone it reached 1.491 bits per byte, and 1.445 with open source code by others mixed in. Along the way I found two bugs in my own measurements and corrected the numbers. I also measured why Czech costs almost twice as many tokens as English: the language is not to blame, the vocabulary budget is.',
           tags: ['Python', 'PyTorch', 'Transformer', 'BPE'],
-          image: `${IMG}/odnuly.webp`,
+          image: `${IMG}/tiny-lm.webp`,
         },
         {
           title: 'LoL Stats',
