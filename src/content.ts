@@ -8,6 +8,9 @@ export type SocialId = 'linkedin' | 'twitch' | 'kick' | 'youtube' | 'tiktok' | '
 // erik-karasek`), next to RESEND_API_KEY, which functions/api/contact.ts sends the mail with.
 export const TURNSTILE_SITE_KEY = '0x4AAAAAAEww7ttbS74hu2_T'
 
+/** Why functions/api/contact.ts turned a message down. */
+export type ContactError = 'spam' | 'missing' | 'email' | 'tooLong' | 'unavailable'
+
 export const REPO = 'https://github.com/ErikKarasek/spidey-portfolio'
 
 export const profile = {
@@ -66,7 +69,11 @@ export type Content = {
     sent: string
     sentNote: string
     failed: string
+    /** What the server refused, by the code functions/api/contact.ts sends back. */
+    errors: Record<ContactError, string>
     offline: string
+    /** Followed by the link to /privacy/. */
+    privacyNote: string
     subject: (name: string) => string
     socials: string
     liveNow: string
@@ -89,6 +96,7 @@ export type Content = {
     linkContact: string
     note: string
   }
+  privacy: { link: string }
 }
 
 const IMG = '/img/projects'
@@ -315,7 +323,15 @@ export const content: Record<Lang, Content> = {
       sent: 'Thwip! Odesláno ✓',
       sentNote: 'Díky! Zpráva dorazila, ozvu se co nejdřív.',
       failed: 'Zprávu se nepodařilo odeslat. Zkus to prosím znovu.',
+      errors: {
+        spam: 'Neprošlo ověření, že jsi člověk. Potvrď ho pod zprávou a zkus to znovu.',
+        missing: 'Vyplň prosím e-mail i zprávu.',
+        email: 'Ta e-mailová adresa nevypadá správně.',
+        tooLong: 'Zpráva je moc dlouhá, zkus ji prosím zkrátit.',
+        unavailable: 'Zprávu se teď nepodařilo odeslat. Zkus to prosím později.',
+      },
       offline: 'Nepodařilo se spojit se serverem. Jsi online?',
+      privacyNote: 'Údaje použiju jen k odpovědi.',
       subject: (name) => `Zpráva z portfolia${name ? ` od ${name}` : ''}`,
       socials: 'Najdeš mě i tady',
       liveNow: 'Právě streamuju',
@@ -337,6 +353,7 @@ export const content: Record<Lang, Content> = {
       linkContact: 'Napsat Erikovi',
       note: 'Odpovídá AI podle obsahu webu, může se splést.',
     },
+    privacy: { link: 'Ochrana soukromí' },
   },
   en: {
     meta: {
@@ -538,7 +555,15 @@ export const content: Record<Lang, Content> = {
       sent: 'Thwip! Sent ✓',
       sentNote: "Thanks! Got your message, I'll get back to you soon.",
       failed: "The message couldn't be sent. Please try again.",
+      errors: {
+        spam: "We couldn't confirm you're human. Tick the box below your message and try again.",
+        missing: 'Please fill in both your email and a message.',
+        email: "That email address doesn't look right.",
+        tooLong: 'The message is too long, please shorten it.',
+        unavailable: "The message couldn't be sent right now. Please try again later.",
+      },
       offline: "Couldn't reach the server. Are you online?",
+      privacyNote: 'I use your details only to reply.',
       subject: (name) => `Portfolio message${name ? ` from ${name}` : ''}`,
       socials: 'Find me here too',
       liveNow: 'Live now',
@@ -560,5 +585,6 @@ export const content: Record<Lang, Content> = {
       linkContact: 'Message Erik',
       note: 'Answers come from AI, based on this site. It can be wrong.',
     },
+    privacy: { link: 'Privacy' },
   },
 }

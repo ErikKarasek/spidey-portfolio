@@ -190,7 +190,12 @@ export function Chat() {
                 {c.send}
               </button>
             </div>
-            <p className="mt-2 text-[11px] text-mute">{c.note}</p>
+            <p className="mt-2 text-[11px] text-mute">
+              {c.note}{' '}
+              <a href="/privacy/" className="underline underline-offset-2 transition-colors hover:text-accent">
+                {t.privacy.link}
+              </a>
+            </p>
           </form>
         </section>
       )}

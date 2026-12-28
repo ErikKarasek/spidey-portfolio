@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ochrana soukromí | Erik Karásek</title>
+    <meta
+      name="description"
+      content="Co se na erikkarasek.cz děje s tvými údaji: kontaktní formulář, AI chat, měření návštěvnosti a obsah z jiných služeb."
+    />
+    <meta name="theme-color" content="#a31515" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ochrana soukromí" />
+    <meta property="og:description" content="Co se na erikkarasek.cz děje s tvými údaji: kontaktní formulář, AI chat, měření návštěvnosti a obsah z jiných služeb." />
+    <meta property="og:image" content="https://erikkarasek.cz/og.jpg" />
+    <meta property="og:url" content="https://erikkarasek.cz/privacy/" />
+    <meta property="og:site_name" content="Erik Karásek" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://erikkarasek.cz/privacy/" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕷️</text></svg>" />
+    <script>
+      // Put the suit on before first paint so Symbiote mode doesn't flash white. With no saved choice,
+      // follow the system's dark mode.
+      try {
+        var saved = localStorage.getItem('symbiote')
+        var on = saved === null ? matchMedia('(prefers-color-scheme: dark)').matches : saved === '1'
+        if (on) document.documentElement.classList.add('symbiote')
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <h1>Ochrana soukromí</h1>
+      <p>Zprávu z kontaktního formuláře dostanu e-mailem přes službu Resend a použiju ji jen k odpovědi. V chatu odpovídá AI na Cloudflare a konverzace se neukládají. Návštěvnost měří Cloudflare Web Analytics. S dotazem nebo žádostí o smazání údajů mi napiš na erikkarasek@centrum.cz.</p>
+      <p><a href="/">Zpět na portfolio</a></p>
+    </noscript>
+    <script type="module" src="/src/privacy/main.tsx"></script>
+  </body>
+</html>

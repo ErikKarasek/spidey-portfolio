@@ -6,7 +6,7 @@
 // "waiting for activation" state, and its own rate limit kicked in on retries. Resend is already
 // what Subscription Tracker sends with, and sending from the verified erikkarasek.cz domain is far
 // more likely to get past a Czech mailbox's spam filter than a relay service is.
-import { profile } from '../../src/content'
+import { profile, type ContactError } from '../../src/content'
 
 type Env = {
   TURNSTILE_SECRET?: string
@@ -23,20 +23,23 @@ const CONTACT_FROM = 'Portfolio <formular@erikkarasek.cz>'
 const MAX = { name: 200, email: 320, message: 10_000 }
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-const fail = (message: string, status: number) => Response.json({ success: 'false', message }, { status })
+// `code` is what the form translates into the visitor's language (contact.errors in src/content.ts);
+// `message` is for whoever reads the raw response.
+const fail = (code: ContactError, message: string, status: number) =>
+  Response.json({ success: 'false', code, message }, { status })
 
 export const onRequestPost = async ({ request, env }: { request: Request; env: Env }) => {
   const body = (await request.json().catch(() => ({}))) as Body
 
   // Not configured: refuse, rather than accept a message that goes nowhere.
-  if (!env.TURNSTILE_SECRET || !env.RESEND_API_KEY) return fail('The contact form is not configured.', 503)
+  if (!env.TURNSTILE_SECRET || !env.RESEND_API_KEY) return fail('unavailable', 'The contact form is not configured.', 503)
 
   const name = (body.name ?? '').trim()
   const email = (body.email ?? '').trim()
   const message = (body.message ?? '').trim()
-  if (!email || !message) return fail('E-mail and message are required.', 400)
-  if (!EMAIL.test(email) || email.length > MAX.email) return fail('That e-mail address does not look right.', 400)
-  if (name.length > MAX.name || message.length > MAX.message) return fail('The message is too long.', 400)
+  if (!email || !message) return fail('missing', 'E-mail and message are required.', 400)
+  if (!EMAIL.test(email) || email.length > MAX.email) return fail('email', 'That e-mail address does not look right.', 400)
+  if (name.length > MAX.name || message.length > MAX.message) return fail('tooLong', 'The message is too long.', 400)
 
   const form = new FormData()
   form.append('secret', env.TURNSTILE_SECRET)
@@ -47,7 +50,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   const check = (await fetch(VERIFY, { method: 'POST', body: form })
     .then((r) => r.json())
     .catch(() => ({ success: false }))) as { success?: boolean }
-  if (!check.success) return fail('Spam check failed. Please try again.', 400)
+  if (!check.success) return fail('spam', 'Spam check failed. Please try again.', 400)
 
   const sent = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -65,7 +68,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   if (!sent.ok) {
     // The details are for the logs; the visitor only needs to know it didn't go through.
     console.error('[contact] Resend refused', sent.status, await sent.text().catch(() => ''))
-    return fail('The message could not be sent. Please try again later.', 502)
+    return fail('unavailable', 'The message could not be sent. Please try again later.', 502)
   }
   return Response.json({ success: 'true' })
 }
