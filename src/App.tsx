@@ -6,6 +6,7 @@ import { Marquee } from './components/Marquee'
 import { About } from './components/About'
 import { Skills } from './components/Skills'
 import { Projects } from './components/Projects'
+import { Help } from './components/Help'
 import { Contact } from './components/Contact'
 import { Chat } from './components/Chat'
 import { LiveStream } from './components/LiveStream'
@@ -41,6 +42,7 @@ export default function App() {
       <Experience />
       <Skills />
       <Projects />
+      <Help />
       <Clips />
       <Contact live={live} />
       <Chat />

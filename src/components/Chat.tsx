@@ -5,6 +5,9 @@ import { useLang } from '../i18n'
 // Talks to functions/api/chat.ts, which answers from the site's own text on Workers AI.
 const ENDPOINT = '/api/chat'
 
+/** Dispatch on `window` to open the widget from elsewhere on the page. */
+export const OPEN_CHAT = 'open-chat'
+
 type Link = { label: string; href: string }
 // `failed` replies are shown but never sent back as context.
 type Message = { role: 'user' | 'assistant'; content: string; failed?: boolean; links?: Link[] }
@@ -72,6 +75,12 @@ export function Chat() {
   useEffect(() => {
     list.current?.scrollTo({ top: list.current.scrollHeight, behavior: 'smooth' })
   }, [messages, busy])
+
+  useEffect(() => {
+    const onOpen = () => setOpen(true)
+    window.addEventListener(OPEN_CHAT, onOpen)
+    return () => window.removeEventListener(OPEN_CHAT, onOpen)
+  }, [])
 
   useEffect(() => {
     if (!open) return

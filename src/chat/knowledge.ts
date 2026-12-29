@@ -37,6 +37,13 @@ const projects = cs.projects.items
   })
   .join('\n\n')
 
+const help = lines(
+  cs.help.items.map((h) => {
+    const proof = h.proof.map((p) => `${p.label} https://erikkarasek.cz${p.href}`).join(', ')
+    return `${h.title}: ${h.text} Ukázka: ${proof || 'asistent na tomhle webu'}`
+  }),
+)
+
 export const knowledge = `# Erik Karásek
 E-mail: ${profile.email}
 GitHub: ${profile.github}
@@ -53,6 +60,9 @@ ${experience}
 
 ## Dovednosti
 ${skills}
+
+## S čím Erik pomůže
+${help}
 
 ## Projekty
 ${projects}`

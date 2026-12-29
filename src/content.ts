@@ -39,6 +39,9 @@ export type Job = { role: string; company: string; when: string; points: string[
 // `study`: link to a case study page for the project.
 export type Project = { title: string; description: string; tags: string[]; image: string; link?: string; downloads?: boolean; study?: string }
 
+/** `chat`: the proof is the assistant on this very page, so the card opens it instead of linking away. */
+export type Help = { title: string; text: string; proof: { label: string; href: string }[]; chat?: string }
+
 export const CHANNELS = { twitch: 'erickos007', kick: 'erickos007', youtube: 'https://www.youtube.com/channel/UCLxpYwapavqjQy9vtq5KM3g' }
 
 export type Content = {
@@ -52,6 +55,7 @@ export type Content = {
   eggs: { venomOn: string; venomOff: string }
   skills: { label: string; title: string; items: Skill[] }
   projects: { label: string; title: string; study: string; items: Project[] }
+  help: { label: string; title: string; proof: string; items: Help[]; note: string; cta: string }
   downloads: { mac: string; win: string; macHint: string; all: string }
   live: { label: string; title: string; openOn: string }
   clips: { label: string; title: string; channel: string; fallback: string }
@@ -188,6 +192,23 @@ export const content: Record<Lang, Content> = {
           study: '/wisp/',
         },
         {
+          title: 'Automatizace',
+          description:
+            'Pár AI agentů, kteří za mě dělají rutinu kolem hledání práce a mých projektů. V noci sepíšou, co jsem udělal, a zkontrolují nový kód, přes den hlídají poštu od firem a ráno pošlou přehled nových nabídek. Všechno chodí do Telegramu s tlačítky a nic se nezmění, dokud to neschválím. Když spadne web nebo se některá úloha neozve, dá mi vědět.',
+          tags: ['Node.js', 'Claude', 'Telegram Bot API', 'Cloudflare Workers', 'IMAP'],
+          image: `${IMG}/automation.webp`,
+          study: '/automation/',
+        },
+        {
+          title: 'Job Tracker',
+          description:
+            'Nástěnka na hledání práce, která si nabídky hledá sama. Každé ráno projde inzeráty na Jobs.cz i otevřená data Úřadu práce, levnější AI model je předtřídí a přísnější přeměří ty nadějné podle toho, co mi v požadavcích chybí. Ke každé nabídce umí složit životopis na míru a před pohovorem projde web firmy a napíše přípravu. Běží to celé na Cloudflare a po každé změně kódu se samo otestuje.',
+          tags: ['React', 'TypeScript', 'Hono', 'Cloudflare D1', 'Gemini API'],
+          image: `${IMG}/jobtracker.webp`,
+          link: 'https://job-tracker-10s.pages.dev',
+          study: '/job-tracker/',
+        },
+        {
           title: 'Wisp Studio',
           description:
             'Jedno místo pro správu několika účtů s krátkými videi. Video tam zkontroluju, sestříhám, otitulkuju a pošlu na YouTube, TikTok nebo Instagram. Claude navrhne název, popisek i náhled a video ohodnotí, ale schvaluju já, klidně z Telegramu. Montáže umí stříhat do rytmu hudby. Sleduje zhlédnutí a jednou týdně pošle přehled, co fungovalo.',
@@ -259,23 +280,6 @@ export const content: Record<Lang, Content> = {
           study: '/monster-watch/',
         },
         {
-          title: 'Job Tracker',
-          description:
-            'Nástěnka na hledání práce, která si nabídky hledá sama. Každé ráno projde inzeráty na Jobs.cz i otevřená data Úřadu práce, levnější AI model je předtřídí a přísnější přeměří ty nadějné podle toho, co mi v požadavcích chybí. Ke každé nabídce umí složit životopis na míru a před pohovorem projde web firmy a napíše přípravu. Běží to celé na Cloudflare a po každé změně kódu se samo otestuje.',
-          tags: ['React', 'TypeScript', 'Hono', 'Cloudflare D1', 'Gemini API'],
-          image: `${IMG}/jobtracker.webp`,
-          link: 'https://job-tracker-10s.pages.dev',
-          study: '/job-tracker/',
-        },
-        {
-          title: 'Automatizace',
-          description:
-            'Pár AI agentů, kteří za mě dělají rutinu kolem hledání práce a mých projektů. V noci sepíšou, co jsem udělal, a zkontrolují nový kód, přes den hlídají poštu od firem a ráno pošlou přehled nových nabídek. Všechno chodí do Telegramu s tlačítky a nic se nezmění, dokud to neschválím. Když spadne web nebo se některá úloha neozve, dá mi vědět.',
-          tags: ['Node.js', 'Claude', 'Telegram Bot API', 'Cloudflare Workers', 'IMAP'],
-          image: `${IMG}/automation.webp`,
-          study: '/automation/',
-        },
-        {
           title: 'GitHub Reels',
           description:
             'Projde GitHub Trending a AI novinky, seřadí je podle toho, co má šanci zaujmout, a nechá model napsat scénáře na krátká videa v češtině. Hotové scénáře i zdroje si otevřu v mobilu na webu, který se nasadí spolu s nimi. Ranní běh mám teď vypnutý, protože reely netočím a zbytečně to ujídalo denní limity modelů. Web jede dál a spustit se to dá kdykoliv ručně.',
@@ -300,6 +304,34 @@ export const content: Record<Lang, Content> = {
           image: `${IMG}/nexusgrind-mobile.webp`,
         },
       ],
+    },
+    help: {
+      label: 'Co umím postavit',
+      title: 'S čím ti pomůžu.',
+      proof: 'Jak to vypadá',
+      items: [
+        {
+          title: 'Rutina, co běží sama',
+          text: 'Hlídání pošty, ranní přehled nebo zpráva, když něco spadne. Chodí to do Telegramu a důležité věci schvaluješ ty.',
+          proof: [{ label: 'Automatizace', href: '/automation/' }],
+        },
+        {
+          title: 'Appka místo tabulky',
+          text: 'Když už se v Excelu nikdo nevyzná, dá se z něj udělat appka do prohlížeče. Hlídá termíny a připomene se sama.',
+          proof: [
+            { label: 'Job Tracker', href: '/job-tracker/' },
+            { label: 'Subscription Tracker', href: '/subscriptions/' },
+          ],
+        },
+        {
+          title: 'AI asistent na web',
+          text: 'Odpovídá lidem podle toho, co na webu opravdu je. Když něco neví, nabídne jim kontakt.',
+          proof: [],
+          chat: 'Vyzkoušej ho tady',
+        },
+      ],
+      note: 'Řešíš něco podobného? Napiš mi, co ti bere nejvíc času.',
+      cta: 'Napsat mi',
     },
     downloads: {
       mac: 'macOS',
@@ -420,6 +452,23 @@ export const content: Record<Lang, Content> = {
           study: '/wisp/',
         },
         {
+          title: 'Automation',
+          description:
+            'A few AI agents that handle the routine around my job hunt and projects. At night they write up what I did and check the new code, during the day they watch for replies from companies, and in the morning they send a digest of new postings. Everything arrives in Telegram with buttons, and nothing changes until I approve it. If a site goes down or a job does not run, I get told.',
+          tags: ['Node.js', 'Claude', 'Telegram Bot API', 'Cloudflare Workers', 'IMAP'],
+          image: `${IMG}/automation.webp`,
+          study: '/automation/',
+        },
+        {
+          title: 'Job Tracker',
+          description:
+            'A board for a job hunt that finds the postings itself. Every morning it reads Jobs.cz and the Labour Office\'s open data, a cheaper AI model sorts what it finds and a stricter one re-measures the promising ones against the requirements I do not meet. It can fit the résumé to any posting, and before an interview it reads the company\'s site and writes a prep brief. All of it runs on Cloudflare and tests itself after every change to the code.',
+          tags: ['React', 'TypeScript', 'Hono', 'Cloudflare D1', 'Gemini API'],
+          image: `${IMG}/jobtracker.webp`,
+          link: 'https://job-tracker-10s.pages.dev',
+          study: '/job-tracker/',
+        },
+        {
           title: 'Wisp Studio',
           description:
             'One place to run several short-video accounts. I review a video there, cut it, caption it and send it to YouTube, TikTok or Instagram. Claude suggests the title, caption and cover and scores the video, but I approve it, from Telegram if I like. It can cut montages to the beat. It tracks views and sends a weekly summary of what worked.',
@@ -491,23 +540,6 @@ export const content: Record<Lang, Content> = {
           study: '/monster-watch/',
         },
         {
-          title: 'Job Tracker',
-          description:
-            'A board for a job hunt that finds the postings itself. Every morning it reads Jobs.cz and the Labour Office\'s open data, a cheaper AI model sorts what it finds and a stricter one re-measures the promising ones against the requirements I do not meet. It can fit the résumé to any posting, and before an interview it reads the company\'s site and writes a prep brief. All of it runs on Cloudflare and tests itself after every change to the code.',
-          tags: ['React', 'TypeScript', 'Hono', 'Cloudflare D1', 'Gemini API'],
-          image: `${IMG}/jobtracker.webp`,
-          link: 'https://job-tracker-10s.pages.dev',
-          study: '/job-tracker/',
-        },
-        {
-          title: 'Automation',
-          description:
-            'A few AI agents that handle the routine around my job hunt and projects. At night they write up what I did and check the new code, during the day they watch for replies from companies, and in the morning they send a digest of new postings. Everything arrives in Telegram with buttons, and nothing changes until I approve it. If a site goes down or a job does not run, I get told.',
-          tags: ['Node.js', 'Claude', 'Telegram Bot API', 'Cloudflare Workers', 'IMAP'],
-          image: `${IMG}/automation.webp`,
-          study: '/automation/',
-        },
-        {
           title: 'GitHub Reels',
           description:
             'It goes through GitHub Trending and the AI news, ranks them by what stands a chance of landing, and has a model write short-video scripts in Czech. The scripts and their sources open on my phone, on a site deployed alongside them. The morning run is switched off for now: I am not making reels, and it was eating the daily model limits for nothing. The site is still up and a run can be started by hand any time.',
@@ -532,6 +564,34 @@ export const content: Record<Lang, Content> = {
           image: `${IMG}/nexusgrind-mobile.webp`,
         },
       ],
+    },
+    help: {
+      label: 'What I can build',
+      title: 'How I can help.',
+      proof: 'See it working',
+      items: [
+        {
+          title: 'Routine that runs itself',
+          text: 'Watching a mailbox, a morning digest, or a message when something goes down. It arrives in Telegram, and you approve anything that matters.',
+          proof: [{ label: 'Automation', href: '/automation/' }],
+        },
+        {
+          title: 'An app instead of a spreadsheet',
+          text: 'When nobody can find their way around the spreadsheet any more, it can become an app in the browser. It keeps track of dates and sends its own reminders.',
+          proof: [
+            { label: 'Job Tracker', href: '/job-tracker/' },
+            { label: 'Subscription Tracker', href: '/subscriptions/' },
+          ],
+        },
+        {
+          title: 'An AI assistant for a website',
+          text: 'It answers people from what the site actually says. When it does not know, it offers them a way to get in touch.',
+          proof: [],
+          chat: 'Try it right here',
+        },
+      ],
+      note: 'Dealing with something similar? Tell me what takes up most of your time.',
+      cta: 'Message me',
     },
     downloads: {
       mac: 'macOS',
