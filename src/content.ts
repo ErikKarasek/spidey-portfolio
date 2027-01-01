@@ -212,6 +212,14 @@ export const content: Record<Lang, Content> = {
           study: '/job-tracker/',
         },
         {
+          title: 'Wisp Link',
+          description:
+            'Mac a počítač s Windows jako jeden. Myš přejede přes okraj obrazovky rovnou na druhý počítač, zkopírovaný text se objeví na obou a soubory pošlu napřímo. Druhou obrazovku si můžu otevřít v okně a ovládat ji. Funguje to oběma směry, jen po domácí síti, šifrovaně a bez účtu i serveru. Spáruje se jednou šestimístným kódem.',
+          tags: ['Rust', 'Tauri', 'ScreenCaptureKit', 'Win32', 'WebCodecs'],
+          image: `${IMG}/wisp-link.webp`,
+          video: '/video/wisp-link-cs.mp4',
+        },
+        {
           title: 'Wisp Studio',
           description:
             'Jedno místo pro správu několika účtů s krátkými videi. Video tam zkontroluju, sestříhám, otitulkuju a pošlu na YouTube, TikTok nebo Instagram. Claude navrhne název, popisek i náhled a video ohodnotí, ale schvaluju já, klidně z Telegramu. Montáže umí stříhat do rytmu hudby. Sleduje zhlédnutí a jednou týdně pošle přehled, co fungovalo.',
@@ -482,6 +490,14 @@ export const content: Record<Lang, Content> = {
           video: '/video/job-tracker-en.mp4',
           link: 'https://job-tracker-10s.pages.dev',
           study: '/job-tracker/',
+        },
+        {
+          title: 'Wisp Link',
+          description:
+            'A Mac and a Windows PC used as one. The mouse moves over the screen edge straight onto the other computer, copied text shows up on both, and files go across directly. I can also open the other screen in a window and control it. It works both ways, over the home network only, encrypted, with no account and no server. Pairing takes a six digit code, once.',
+          tags: ['Rust', 'Tauri', 'ScreenCaptureKit', 'Win32', 'WebCodecs'],
+          image: `${IMG}/wisp-link.webp`,
+          video: '/video/wisp-link-en.mp4',
         },
         {
           title: 'Wisp Studio',

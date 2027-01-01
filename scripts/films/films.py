@@ -360,5 +360,42 @@ def nexus_mobile(c, t):
     def mark(c): c.scale(.5, .5); c.translate(0, 25); flower(c, [1] * 5)
     ending(c, t, 7.2, (1390, 520), 0xFF3E0A24, 0xFFFFD9E8, "Nexus Grind Mobile", T("Tvůj den pro iPhone a Android", "Your day, on iPhone and Android"), mark)
 
-FILMS = {"automation": automation, "job-tracker": job_tracker, "wisp-studio": wisp_studio, "kick-clips": kick_clips, "rust-sql-engine": sql, "tiny-lm": tiny_lm,
+# ------------------------------------------------------------------ Wisp Link: one pointer, two computers
+def pointer(c, x, y, press=0.0):
+    with at(c, x, y, 1.5 * (1 - .15 * press)):
+        p = sk.Path(); p.moveTo(0, 0); [p.lineTo(*q) for q in ((0, 62), (15, 48), (25, 71), (36, 66), (26, 44), (46, 44))]; p.close()
+        c.drawPath(p, stroke(WHITE, 9)); c.drawPath(p, fill(0xFF000000))
+def wisp_link(c, t):
+    bg, ink, here, there = 0xFF7FD1B9, 0xFF16302B, 0xFFF3F5F1, 0xFFF2B84B; ground(c, bg)
+    for s, a, b in ((T("Jedna myš pro Mac i Windows", "One mouse for Mac and Windows"), .1, 2.1), (T("Zkopíruješ tady, vložíš tam", "Copy here, paste there"), 2.35, 4.4),
+                    (T("Soubory pošleš rovnou", "Send files straight over"), 4.65, 6.0), (T("A druhou obrazovku vidíš v okně", "And see the other screen in a window"), 6.25, 7.6)): rise(c, s, 104, 120, 180, ink, t, a, b)
+    X, Y = 430, 640
+    for a, d, x, y in ((.55, 1.0, 1400, 600), (1.9, .5, 1290, 575), (2.85, .85, 500, 560)): p = ease(t, a, d); X, Y = lerp(X, x, p), lerp(Y, y, p)
+    copied, pasted, sent = ease(t, 2.5, .12), pop(t, 3.85, .3), ease(t, 4.85, .8)
+    def screen(x, col, name):
+        box(c, x + 330, 830, 150, 70, 0, ink); box(c, x + 220, 885, 370, 30, 15, ink); box(c, x, 290, 810, 550, 50, ink); box(c, x + 24, 314, 762, 502, 30, col); txt(c, name, 62, x + 60, 776, ink, a=.55)
+    def note(x, y, k, hot, col=WHITE):
+        if k > 0:
+            with at(c, x, y, k): box(c, -150, -62, 300, 124, 28, mix(col, ink, hot)); txt(c, T("Ahoj", "Hello"), 84, 0, 28, mix(ink, WHITE, hot), .5)
+    def file(x, y, k=1, deg=0):
+        with at(c, x, y, k, deg):
+            box(c, -75, -95, 150, 190, 22, ink)
+            for j, w in enumerate((90, 90, 56)): box(c, -45, -40 + 38 * j, w, 16, 8, bg)
+    screen(120, here, "Mac"); screen(990, there, "Windows")
+    for a in (1.03, 3.27):                                   # the edge lights up where the pointer goes through
+        g = bump(t, a - .12, .4)
+        if g > 0: box(c, 944, 565 - 250 * g, 32, 500 * g, 16, WHITE, g)
+    note(1290, 540, 1 - .08 * bump(t, 2.45), copied * (1 - ease(t, 3.9, .3))); note(480, 510, pasted, 0, bg)
+    k = pop(t, 4.5, .3)
+    if k > 0: file(lerp(780, 1620, sent), 560 - 210 * math.sin(math.pi * sent), k, 14 * math.sin(math.pi * sent)) if sent > 0 else file(780, 560, k)
+    if t > 6.3:                                              # the PC's picture opens inside the Mac
+        p = pop(t, 6.3, .5); w = .72
+        with at(c, 525, 565, max(.02, p * w)):
+            box(c, -405, -300, 810, 600, 40, ink); [c.drawCircle(-365 + 44 * i, -268, 13, fill((0xFFFF6B5E, there, bg)[i])) for i in range(3)]; box(c, -381, -236, 762, 502, 24, there)
+            c.save(); c.translate(-1395, -551); note(1290, 540, 1, 0); file(1620, 560); txt(c, "Windows", 62, 1050, 766, ink, a=.55); c.restore()
+    if t < 6.3: pointer(c, X, Y, bump(t, 2.45) + bump(t, 3.8))
+    def mark(c): box(c, -125, -95, 150, 115, 20, 0, paint=stroke(bg, 18)); box(c, -25, -40, 160, 125, 22, there)
+    ending(c, t, 7.6, (525, 565), ink, there, "Wisp Link", T("Mac a Windows jako jeden počítač", "A Mac and a PC, used as one"), mark)
+
+FILMS = {"wisp-link": wisp_link, "automation": automation, "job-tracker": job_tracker, "wisp-studio": wisp_studio, "kick-clips": kick_clips, "rust-sql-engine": sql, "tiny-lm": tiny_lm,
          "lol-stats": lol_stats, "monster-watch": monster_watch, "github-reels": github_reels, "subscription-tracker": subscriptions, "nexus-grind-mobile": nexus_mobile}

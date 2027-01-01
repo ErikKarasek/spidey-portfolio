@@ -7,6 +7,7 @@ sys.path.insert(0, os.path.expanduser("~/.claude/skills/cinetic-studio/scripts")
 SR, SEC = 48000, 10
 # film: four bass roots, beat style, when the music starts, when the name opens, then what is heard when
 CUES = {
+ "wisp-link": ([43, 43, 47, 40], "four", 0, 7.6, [("whoosh", .85), ("note", 1.05, 2), ("click", 2.5), ("whoosh", 3.05), ("note", 3.27, 1), ("click", 3.85), ("pop", 3.9), ("pop", 4.5), ("whoosh", 4.95), ("thud", 5.6), ("bell", 6.35)]),
  "automation": ([45, 41, 48, 43], "soft", 0, 7.6, [("tick", 2.45), ("tick", 3.85), ("rise", 4.8), ("bell", 6.0), ("click", 7.05)]),
  "job-tracker": ([43, 43, 48, 50], "four", 2, 7.4, [("rain", .25, 1.3), ("sweep", 2.3), ("pop", 2.75), ("pop", 2.95), ("pop", 3.1), ("whoosh", 3.9), ("tick", 5.3), ("tick", 6.0), ("bell", 6.7)]),
  "wisp-studio": ([40, 40, 43, 45], "break", 0, 7.5, [("click", .5), ("click", 1), ("click", 1.5), ("click", 2), ("click", 2.5), ("rain", 3.3, .6), ("thud", 4.8), ("whoosh", 5.9)]),
