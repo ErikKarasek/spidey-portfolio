@@ -37,7 +37,7 @@ export type Skill = { name: string; category: string; level: string }
 export type Job = { role: string; company: string; when: string; points: string[]; current?: boolean }
 // `downloads`: the card shows Mac/Windows buttons for the latest nexus-grind-releases build instead of being one big link.
 // `study`: link to a case study page for the project.
-// `video`: a 16:9 film played inside the card, with `image` as its poster. Only for a card without `link`.
+// `video`: a 16:9 film played inside the card, with `image` as its poster. Made by scripts/films (Clutch has its own).
 export type Project = { title: string; description: string; tags: string[]; image: string; video?: string; link?: string; downloads?: boolean; study?: string }
 
 /** `chat`: the proof is the assistant on this very page, so the card opens it instead of linking away. */
@@ -198,6 +198,7 @@ export const content: Record<Lang, Content> = {
             'Pár AI agentů, kteří za mě dělají rutinu kolem hledání práce a mých projektů. V noci sepíšou, co jsem udělal, a zkontrolují nový kód, přes den hlídají poštu od firem a ráno pošlou přehled nových nabídek. Všechno chodí do Telegramu s tlačítky a nic se nezmění, dokud to neschválím. Když spadne web nebo se některá úloha neozve, dá mi vědět.',
           tags: ['Node.js', 'Claude', 'Telegram Bot API', 'Cloudflare Workers', 'IMAP'],
           image: `${IMG}/automation.webp`,
+          video: '/video/automation-cs.mp4',
           study: '/automation/',
         },
         {
@@ -206,6 +207,7 @@ export const content: Record<Lang, Content> = {
             'Nástěnka na hledání práce, která si nabídky hledá sama. Každé ráno projde inzeráty na Jobs.cz i otevřená data Úřadu práce, levnější AI model je předtřídí a přísnější přeměří ty nadějné podle toho, co mi v požadavcích chybí. Ke každé nabídce umí složit životopis na míru a před pohovorem projde web firmy a napíše přípravu. Běží to celé na Cloudflare a po každé změně kódu se samo otestuje.',
           tags: ['React', 'TypeScript', 'Hono', 'Cloudflare D1', 'Gemini API'],
           image: `${IMG}/jobtracker.webp`,
+          video: '/video/job-tracker-cs.mp4',
           link: 'https://job-tracker-10s.pages.dev',
           study: '/job-tracker/',
         },
@@ -215,6 +217,7 @@ export const content: Record<Lang, Content> = {
             'Jedno místo pro správu několika účtů s krátkými videi. Video tam zkontroluju, sestříhám, otitulkuju a pošlu na YouTube, TikTok nebo Instagram. Claude navrhne název, popisek i náhled a video ohodnotí, ale schvaluju já, klidně z Telegramu. Montáže umí stříhat do rytmu hudby. Sleduje zhlédnutí a jednou týdně pošle přehled, co fungovalo.',
           tags: ['Tauri', 'React', 'Python', 'SQLite', 'ffmpeg', 'Claude'],
           image: `${IMG}/wisp-studio.webp`,
+          video: '/video/wisp-studio-cs.mp4',
         },
         {
           title: 'Kick Clips',
@@ -222,6 +225,7 @@ export const content: Record<Lang, Content> = {
             'Dělá z mých streamů na Kicku hotová krátká videa. Když někdo v chatu napíše !clip, během pár minut je z toho vertikální video s titulky. V Overwatch umí poznat víc zásahů za sebou rovnou z obrazu a udělat klip i bez příkazu. Nic nejde ven samo, klipy čekají na schválení ve Wisp Studiu.',
           tags: ['Python', 'ffmpeg', 'whisper.cpp', 'Claude'],
           image: `${IMG}/kick-clips.webp`,
+          video: '/video/kick-clips-cs.mp4',
         },
         {
           title: 'Wisp Buddy',
@@ -255,6 +259,7 @@ export const content: Record<Lang, Content> = {
             'Vlastní databáze a SQL server napsaný od nuly v Rustu, bez jediné knihovny. Chtěl jsem vidět dovnitř věci, nad kterou mám postavenou většinu projektů. Mluví protokolem Postgresu, takže se k ní připojí normální psql. Umí transakce s logem, indexy, JOIN i GROUP BY, a plánovač si vybírá cestu podle statistik. Kdo čte, nečeká na toho, kdo zapisuje. Najít jeden klíč ze sta tisíc stojí tři čtení stránky.',
           tags: ['Rust', 'SQL', 'B-tree', 'Postgres protocol'],
           image: `${IMG}/rust-sql-engine.webp`,
+          video: '/video/rust-sql-engine-cs.mp4',
         },
         {
           title: 'Tiny LM',
@@ -262,6 +267,7 @@ export const content: Record<Lang, Content> = {
             'Malý jazykový model napsaný od nuly. Žádné stažené váhy, žádné API, jen PyTorch. Má 11 milionů parametrů. Jen na textu z mých repozitářů se dostal na 1,491 bitu na bajt, s přidaným cizím open source kódem na 1,445. Cestou jsem našel dvě chyby ve vlastním měření a čísla opravil. A změřil jsem, proč čeština stojí skoro dvakrát víc tokenů než angličtina: nemůže za to jazyk, ale rozpočet slovníku.',
           tags: ['Python', 'PyTorch', 'Transformer', 'BPE'],
           image: `${IMG}/tiny-lm.webp`,
+          video: '/video/tiny-lm-cs.mp4',
         },
         {
           title: 'LoL Stats',
@@ -269,6 +275,7 @@ export const content: Record<Lang, Content> = {
             'Moje statistiky z ranked her přes Riot API. Tierlist šampionů podle winrate a KDA, statistiky podle pozice, historie her a detail zápasu jako na op.gg. Klíč k API zůstává jen v prohlížeči.',
           tags: ['JavaScript', 'Riot API', 'Chart.js', 'Cloudflare Workers'],
           image: `${IMG}/lolstats.webp`,
+          video: '/video/lol-stats-cs.mp4',
           link: 'https://lolstats.erikkarasek2005.workers.dev',
           study: '/lol-stats/',
         },
@@ -278,6 +285,7 @@ export const content: Record<Lang, Content> = {
             'Hlídá, kde je Monster zrovna v akci. Všech 20 příchutí na jedné obrazovce, každá s cenou z aktuálních letáků. Slevy z kupi.cz stahuje backend v Pythonu.',
           tags: ['React Native', 'Expo', 'Python', 'Flask'],
           image: `${IMG}/monsterwatch.webp`,
+          video: '/video/monster-watch-cs.mp4',
           link: 'https://monster-watch.onrender.com',
           study: '/monster-watch/',
         },
@@ -287,6 +295,7 @@ export const content: Record<Lang, Content> = {
             'Projde GitHub Trending a AI novinky, seřadí je podle toho, co má šanci zaujmout, a nechá model napsat scénáře na krátká videa v češtině. Hotové scénáře i zdroje si otevřu v mobilu na webu, který se nasadí spolu s nimi. Ranní běh mám teď vypnutý, protože reely netočím a zbytečně to ujídalo denní limity modelů. Web jede dál a spustit se to dá kdykoliv ručně.',
           tags: ['Node.js', 'Claude', 'Web scraping', 'Cloudflare Workers', 'PWA'],
           image: `${IMG}/reels.webp`,
+          video: '/video/github-reels-cs.mp4',
           link: 'https://github.com/ErikKarasek/github-reels',
         },
         {
@@ -295,6 +304,7 @@ export const content: Record<Lang, Content> = {
             'Přehled všeho, co ti měsíčně odchází z účtu. Jednou denně se program sám probudí, posune datum další platby a pošle e-mail o tom, co se blíží nebo co dlouho nepoužíváš. Screenshot platby za tebe přečte AI model na Cloudflare.',
           tags: ['React', 'Hono', 'Cloudflare Workers', 'D1', 'Workers AI'],
           image: `${IMG}/subscriptions.webp`,
+          video: '/video/subscription-tracker-cs.mp4',
           link: 'https://github.com/ErikKarasek/subscription-tracker',
           study: '/subscriptions/',
         },
@@ -304,6 +314,7 @@ export const content: Record<Lang, Content> = {
             'Nexus Grind pro iPhone a Android. Propojí se s Apple Health a Health Connect, úkoly propíše do kalendáře a připomínky tě hodí rovnou na správnou obrazovku.',
           tags: ['React Native', 'Expo', 'iOS', 'Android'],
           image: `${IMG}/nexusgrind-mobile.webp`,
+          video: '/video/nexus-grind-mobile-cs.mp4',
         },
       ],
     },
@@ -459,6 +470,7 @@ export const content: Record<Lang, Content> = {
             'A few AI agents that handle the routine around my job hunt and projects. At night they write up what I did and check the new code, during the day they watch for replies from companies, and in the morning they send a digest of new postings. Everything arrives in Telegram with buttons, and nothing changes until I approve it. If a site goes down or a job does not run, I get told.',
           tags: ['Node.js', 'Claude', 'Telegram Bot API', 'Cloudflare Workers', 'IMAP'],
           image: `${IMG}/automation.webp`,
+          video: '/video/automation-en.mp4',
           study: '/automation/',
         },
         {
@@ -467,6 +479,7 @@ export const content: Record<Lang, Content> = {
             'A board for a job hunt that finds the postings itself. Every morning it reads Jobs.cz and the Labour Office\'s open data, a cheaper AI model sorts what it finds and a stricter one re-measures the promising ones against the requirements I do not meet. It can fit the résumé to any posting, and before an interview it reads the company\'s site and writes a prep brief. All of it runs on Cloudflare and tests itself after every change to the code.',
           tags: ['React', 'TypeScript', 'Hono', 'Cloudflare D1', 'Gemini API'],
           image: `${IMG}/jobtracker.webp`,
+          video: '/video/job-tracker-en.mp4',
           link: 'https://job-tracker-10s.pages.dev',
           study: '/job-tracker/',
         },
@@ -476,6 +489,7 @@ export const content: Record<Lang, Content> = {
             'One place to run several short-video accounts. I review a video there, cut it, caption it and send it to YouTube, TikTok or Instagram. Claude suggests the title, caption and cover and scores the video, but I approve it, from Telegram if I like. It can cut montages to the beat. It tracks views and sends a weekly summary of what worked.',
           tags: ['Tauri', 'React', 'Python', 'SQLite', 'ffmpeg', 'Claude'],
           image: `${IMG}/wisp-studio.webp`,
+          video: '/video/wisp-studio-en.mp4',
         },
         {
           title: 'Kick Clips',
@@ -483,6 +497,7 @@ export const content: Record<Lang, Content> = {
             'Turns my Kick streams into finished short videos. When someone types !clip in the chat, a vertical video with captions is ready within minutes. In Overwatch it can spot a run of kills from the picture and make the clip without being asked. Nothing goes out by itself: clips wait for approval in Wisp Studio.',
           tags: ['Python', 'ffmpeg', 'whisper.cpp', 'Claude'],
           image: `${IMG}/kick-clips.webp`,
+          video: '/video/kick-clips-en.mp4',
         },
         {
           title: 'Wisp Buddy',
@@ -516,6 +531,7 @@ export const content: Record<Lang, Content> = {
             'A database and SQL server written from scratch in Rust, with no dependencies at all. I wanted to see inside the thing most of my projects are built on top of. It speaks the Postgres wire protocol, so a regular psql connects to it. It has transactions with a log, indexes, JOIN and GROUP BY, and a planner that picks its path from statistics. Readers do not wait for a writer. Finding one key out of a hundred thousand costs three page reads.',
           tags: ['Rust', 'SQL', 'B-tree', 'Postgres protocol'],
           image: `${IMG}/rust-sql-engine.webp`,
+          video: '/video/rust-sql-engine-en.mp4',
         },
         {
           title: 'Tiny LM',
@@ -523,6 +539,7 @@ export const content: Record<Lang, Content> = {
             'A small language model written from scratch. No downloaded weights, no API, just PyTorch. It has 11 million parameters. On text from my own repositories alone it reached 1.491 bits per byte, and 1.445 with open source code by others mixed in. Along the way I found two bugs in my own measurements and corrected the numbers. I also measured why Czech costs almost twice as many tokens as English: the language is not to blame, the vocabulary budget is.',
           tags: ['Python', 'PyTorch', 'Transformer', 'BPE'],
           image: `${IMG}/tiny-lm.webp`,
+          video: '/video/tiny-lm-en.mp4',
         },
         {
           title: 'LoL Stats',
@@ -530,6 +547,7 @@ export const content: Record<Lang, Content> = {
             'My ranked stats from the Riot API. A champion tier list by win rate and KDA, stats per lane, match history and a match view like on op.gg. The API key stays in your browser.',
           tags: ['JavaScript', 'Riot API', 'Chart.js', 'Cloudflare Workers'],
           image: `${IMG}/lolstats.webp`,
+          video: '/video/lol-stats-en.mp4',
           link: 'https://lolstats.erikkarasek2005.workers.dev',
           study: '/lol-stats/',
         },
@@ -539,6 +557,7 @@ export const content: Record<Lang, Content> = {
             'Shows where Monster Energy is on sale. All 20 flavours on one screen, each with its price from the current store flyers. A Python backend pulls the deals from kupi.cz.',
           tags: ['React Native', 'Expo', 'Python', 'Flask'],
           image: `${IMG}/monsterwatch.webp`,
+          video: '/video/monster-watch-en.mp4',
           link: 'https://monster-watch.onrender.com',
           study: '/monster-watch/',
         },
@@ -548,6 +567,7 @@ export const content: Record<Lang, Content> = {
             'It goes through GitHub Trending and the AI news, ranks them by what stands a chance of landing, and has a model write short-video scripts in Czech. The scripts and their sources open on my phone, on a site deployed alongside them. The morning run is switched off for now: I am not making reels, and it was eating the daily model limits for nothing. The site is still up and a run can be started by hand any time.',
           tags: ['Node.js', 'Claude', 'Web scraping', 'Cloudflare Workers', 'PWA'],
           image: `${IMG}/reels.webp`,
+          video: '/video/github-reels-en.mp4',
           link: 'https://github.com/ErikKarasek/github-reels',
         },
         {
@@ -556,6 +576,7 @@ export const content: Record<Lang, Content> = {
             'An overview of everything leaving your account each month. Once a day the program wakes up on its own, moves the next payment date forward and emails what is due or what you never use. An AI model on Cloudflare reads a payment screenshot for you.',
           tags: ['React', 'Hono', 'Cloudflare Workers', 'D1', 'Workers AI'],
           image: `${IMG}/subscriptions.webp`,
+          video: '/video/subscription-tracker-en.mp4',
           link: 'https://github.com/ErikKarasek/subscription-tracker',
           study: '/subscriptions/',
         },
@@ -565,6 +586,7 @@ export const content: Record<Lang, Content> = {
             'Nexus Grind for iPhone and Android. It connects to Apple Health and Health Connect, puts your tasks in the calendar and sends reminders that open the right screen.',
           tags: ['React Native', 'Expo', 'iOS', 'Android'],
           image: `${IMG}/nexusgrind-mobile.webp`,
+          video: '/video/nexus-grind-mobile-en.mp4',
         },
       ],
     },

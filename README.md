@@ -17,6 +17,8 @@ npm run deploy     # build, then wrangler pages deploy
 - `npm run cv` and `npm run cv:docx` build the résumé from the same content the site uses; the result is in `cv-docx/`.
 - `npm run banner` renders the GitHub profile banner, and `npm run art` re-renders the project
   thumbnails that are drawn rather than screenshotted (Clutch, Rust SQL Engine, Tiny LM, Kick Clips).
+- `scripts/films/build.sh` renders the ten second films in the project cards, in both languages, picture and sound, into
+  `public/video/`. They are drawn in code, not recorded; see the comments in the script for what it needs.
 
 ## Images
 

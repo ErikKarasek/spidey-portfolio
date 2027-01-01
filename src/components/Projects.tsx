@@ -41,27 +41,46 @@ export function Projects() {
 
       <div className="z-10 grid w-full max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
         {t.projects.items.map((p) => {
-          // A card with download buttons can't itself be a link (no links inside links).
-          const Card = p.link && !p.downloads ? 'a' : 'div'
+          // The title's link is stretched over the whole card, so the card clicks through while the film
+          // and the buttons, raised above it, keep their own clicks.
+          const link = p.downloads ? undefined : p.link
           return (
-            <Card
+            <div
               key={p.image}
-              {...(Card === 'a' ? { href: p.link, target: '_blank', rel: 'noreferrer' } : {})}
-              className="project-item group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-line bg-surface-2/90 p-6 shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-[0_10px_30px_rgb(var(--glow)/0.15)]"
+              className="project-item group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-surface-2/90 p-6 shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-[0_10px_30px_rgb(var(--glow)/0.15)]"
             >
               <div className="absolute left-0 top-0 h-1 w-full -translate-x-full bg-accent transition-transform duration-500 ease-out group-hover:translate-x-0" />
               <div>
                 <div className="mb-5 aspect-[16/9] overflow-hidden rounded-xl border border-line bg-black">
                   {p.video ? (
                     // Keyed by src: switching the language has to load the other film.
-                    <video key={p.video} src={p.video} poster={p.image} controls playsInline preload="none" className="h-full w-full object-cover object-top" aria-label={p.title} />
+                    <video
+                      key={p.video}
+                      src={p.video}
+                      poster={p.image}
+                      controls
+                      playsInline
+                      preload="none"
+                      // The films have sound, so starting one stops the others.
+                      onPlay={(e) => root.current?.querySelectorAll('video').forEach((v) => v !== e.currentTarget && v.pause())}
+                      className="relative z-10 h-full w-full object-cover object-top"
+                      aria-label={p.title}
+                    />
                   ) : (
                     <img src={p.image} alt={p.title} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
                   )}
                 </div>
                 <div className="mb-3 flex items-center justify-between gap-3">
-                  <h3 className="text-lg font-black uppercase tracking-tight text-ink transition-colors duration-300 group-hover:text-accent">{p.title}</h3>
-                  {Card === 'a' && (
+                  <h3 className="text-lg font-black uppercase tracking-tight text-ink transition-colors duration-300 group-hover:text-accent">
+                    {link ? (
+                      <a href={link} target="_blank" rel="noreferrer" className="after:absolute after:inset-0">
+                        {p.title}
+                      </a>
+                    ) : (
+                      p.title
+                    )}
+                  </h3>
+                  {link && (
                     <svg className="h-5 w-5 shrink-0 text-mute-2 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                     </svg>
@@ -71,7 +90,7 @@ export function Projects() {
                 {p.study && (
                   <a
                     href={p.study}
-                    className="mb-5 inline-flex items-center gap-1.5 rounded-xl border border-line px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent"
+                    className="relative z-10 mb-5 inline-flex items-center gap-1.5 rounded-xl border border-line px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent"
                   >
                     {t.projects.study}
                     <span aria-hidden>→</span>
@@ -89,7 +108,7 @@ export function Projects() {
                   </span>
                 ))}
               </div>
-            </Card>
+            </div>
           )
         })}
       </div>
