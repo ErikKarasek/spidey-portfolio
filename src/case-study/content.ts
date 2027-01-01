@@ -54,7 +54,7 @@ const nexusGrind: Record<Lang, CaseStudyContent> = {
         src: '/video/nexus-grind.mp4',
         poster: '/video/nexus-grind-poster.jpg',
         title: 'Krátké video',
-        text: 'Dvacet vteřin z appky: ranní obrazovka, soustředění, návyky a sakura, které za splněnou práci roste.',
+        text: 'Dvacet vteřin z appky: ranní obrazovka, soustředění, návyky a sakura, která za splněnou práci roste.',
       },
       {
         src: shot('today'),
@@ -304,7 +304,7 @@ const lolStats: Record<Lang, CaseStudyContent> = {
       items: [
         {
           title: 'Běží na Cloudflare Workers',
-          text: 'Celý web je statický a hostovaný na Cloudflare Workers, takže se nestará o server a je zdarma i při nule návštěv. Žádná databáze, žádné přihlašování.',
+          text: 'Celý web je statický a hostovaný na Cloudflare Workers, takže se nemusím starat o server a je zdarma i při nule návštěv. Žádná databáze, žádné přihlašování.',
         },
         {
           title: 'Data tahá prohlížeč',
@@ -1386,7 +1386,7 @@ const wisp: Record<Lang, CaseStudyContent> = {
         },
         {
           title: 'Postavičky nejsou ozdoba',
-          text: 'Každá úloha má obličej a ten nese stav. Je to rychlejší než číst tabulku: červenou postavičku v notchi si všimnu koutkem oka, řádek v seznamu ne. Tvarů je dvacet a postavy si skládám sám, takže si agenty pamatuju podle obličeje, ne podle názvu služby.'
+          text: 'Každá úloha má obličej a ten nese stav. Je to rychlejší než číst tabulku: červené postavičky v notchi si všimnu koutkem oka, řádek v seznamu ne. Tvarů je dvacet a postavy si skládám sám, takže si agenty pamatuju podle obličeje, ne podle názvu služby.'
         },
         {
           title: 'Na běžící agenty se ptám napřímo',
