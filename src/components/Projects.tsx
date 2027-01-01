@@ -52,7 +52,12 @@ export function Projects() {
               <div className="absolute left-0 top-0 h-1 w-full -translate-x-full bg-accent transition-transform duration-500 ease-out group-hover:translate-x-0" />
               <div>
                 <div className="mb-5 aspect-[16/9] overflow-hidden rounded-xl border border-line bg-black">
-                  <img src={p.image} alt={p.title} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+                  {p.video ? (
+                    // Keyed by src: switching the language has to load the other film.
+                    <video key={p.video} src={p.video} poster={p.image} controls playsInline preload="none" className="h-full w-full object-cover object-top" aria-label={p.title} />
+                  ) : (
+                    <img src={p.image} alt={p.title} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+                  )}
                 </div>
                 <div className="mb-3 flex items-center justify-between gap-3">
                   <h3 className="text-lg font-black uppercase tracking-tight text-ink transition-colors duration-300 group-hover:text-accent">{p.title}</h3>

@@ -37,7 +37,8 @@ export type Skill = { name: string; category: string; level: string }
 export type Job = { role: string; company: string; when: string; points: string[]; current?: boolean }
 // `downloads`: the card shows Mac/Windows buttons for the latest nexus-grind-releases build instead of being one big link.
 // `study`: link to a case study page for the project.
-export type Project = { title: string; description: string; tags: string[]; image: string; link?: string; downloads?: boolean; study?: string }
+// `video`: a 16:9 film played inside the card, with `image` as its poster. Only for a card without `link`.
+export type Project = { title: string; description: string; tags: string[]; image: string; video?: string; link?: string; downloads?: boolean; study?: string }
 
 /** `chat`: the proof is the assistant on this very page, so the card opens it instead of linking away. */
 export type Help = { title: string; text: string; proof: { label: string; href: string }[]; chat?: string }
@@ -246,6 +247,7 @@ export const content: Record<Lang, Content> = {
             'Ovládání Macu holou rukou před kamerou. Ukazovák vede kurzor, štípnutí palcem a ukazovákem klikne, plochá dlaň scrolluje a mávnutí přepne plochu. Sledování ruky počítá sám Mac přes Vision, takže se nic nestahuje, nic neposílá ven a nepotřebuje to žádný účet. V rohu obrazovky je malý panel s kostrou ruky a čísly, podle kterých se appka rozhodla.',
           tags: ['Swift', 'Vision', 'macOS', 'CoreGraphics'],
           image: `${IMG}/clutch.webp`,
+          video: '/video/clutch-cs.mp4',
         },
         {
           title: 'Rust SQL Engine',
@@ -506,6 +508,7 @@ export const content: Record<Lang, Content> = {
             'Controlling a Mac with a bare hand in front of the webcam. The index finger moves the cursor, a thumb-and-index pinch clicks, a flat hand scrolls and a sideways flick switches desktop. The Mac does the hand tracking itself through Vision, so nothing is downloaded, nothing leaves the machine and no account is needed. A small panel in the corner shows the skeleton it sees and the numbers behind each decision.',
           tags: ['Swift', 'Vision', 'macOS', 'CoreGraphics'],
           image: `${IMG}/clutch.webp`,
+          video: '/video/clutch-en.mp4',
         },
         {
           title: 'Rust SQL Engine',
