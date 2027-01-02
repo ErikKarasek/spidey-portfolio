@@ -1,0 +1,10 @@
+struct icon: String, icon: String, icon: MascotExpression | ExpressionName) {
+    let icon: MascotExpression
+    let icon: MascotExpression = MascotExpression | ExpressionName().forState<MascotExpressionName> = "ok"
+    var icon: MascotExpression | ExpressionName = "ok"
+    var icon: MascotExpression = "ok", eyeSize = 1
+    var eyeSpread: MascotExpression = 0
+    var lookX = 0.55
+    var lookX = 0.05
+    var eyeSpread = 0
+    var eye

@@ -61,7 +61,7 @@ export function Projects() {
                       controls
                       playsInline
                       preload="none"
-                      // The films have sound, so starting one stops the others.
+                      // One film at a time: starting one stops the others.
                       onPlay={(e) => root.current?.querySelectorAll('video').forEach((v) => v !== e.currentTarget && v.pause())}
                       className="relative z-10 h-full w-full object-cover object-top"
                       aria-label={p.title}

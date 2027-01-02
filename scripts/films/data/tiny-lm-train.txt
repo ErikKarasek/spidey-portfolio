@@ -1,0 +1,22 @@
+kroku      12000   batch 32   blok 128
+kontext    128 tokenu = 282 bajtu textu
+sirka 384, 6 vrstev, 6 hlav, tag base-strat
+
+
+  krok    train      val   val bpb        lr   ms/krok
+     0    6.987    6.984     4.669  1.67e-06     172.1  <- nejlepsi
+  1000    3.060    3.301     2.207  9.97e-04     268.6  <- nejlepsi
+  2000    2.388    2.804     1.875  9.67e-04     336.4  <- nejlepsi
+  3000    2.108    2.591     1.732  9.05e-04     375.5  <- nejlepsi
+  4000    1.936    2.500     1.672  8.17e-04     365.6  <- nejlepsi
+  5000    1.799    2.416     1.615  7.08e-04     344.0  <- nejlepsi
+  6000    1.683    2.330     1.558  5.87e-04     329.4  <- nejlepsi
+  7000    1.583    2.282     1.526  4.64e-04     319.3  <- nejlepsi
+  8000    1.489    2.267     1.516  3.47e-04     312.2  <- nejlepsi
+  9000    1.400    2.281     1.525  2.45e-04     308.4
+ 10000    1.370    2.242     1.499  1.67e-04     303.9  <- nejlepsi
+ 11000    1.324    2.231     1.491  1.17e-04     300.0  <- nejlepsi
+
+
+ulozeno   ckpt-bpe-base-strat.pt  (44.4 MB)
+krivka    history-bpe-base-strat.csv

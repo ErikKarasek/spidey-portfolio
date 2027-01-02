@@ -1,0 +1,1 @@
+const {seq}=require('./seq.cjs');seq('mw',{url:'https://monster-watch.onrender.com/',w:1000,h:1000,d:3,len:9,pre:600,fixed:true},async p=>{await p.waitForTimeout(7000)},[]).catch(e=>console.log(e.message.slice(0,300)));

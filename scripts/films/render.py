@@ -1,17 +1,14 @@
-"""Silent picture of one film: python render.py <film> <cs|en> out.mp4"""
-import subprocess, sys
-import numpy as np, skia as sk, films
-from kit import W, H
-FPS = 60
-def frame(name, t, scale=1.0, n=3):
-    w, h = int(W * scale), int(H * scale); acc = 0
-    for k in range(n):                                       # a few moments per frame: motion blur
-        s = sk.Surface(w, h); c = s.getCanvas(); c.scale(scale, scale); films.FILMS[name](c, max(0, t + (k - (n - 1) / 2) / n * .45 / FPS))
-        acc = acc + s.toarray(colorType=sk.kRGB_888x_ColorType)[:, :, :3].astype(np.uint16)
-    return (acc / n + .5).astype(np.uint8)
-if __name__ == "__main__":
-    name, films.LANG, dst = sys.argv[1:4]
-    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
-        "-c:v", "libx264", "-preset", "slow", "-crf", "22", "-threads", "2", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", dst], stdin=subprocess.PIPE)
-    for i in range(films.SECONDS * FPS): p.stdin.write(frame(name, i / FPS).tobytes())
+import sys, subprocess, skia as sk, numpy as np
+from films import F
+from kit import W, H, FPS, subtitles
+def draw(c, n, t, lang): f = F[n]; c.save(); f['draw'](c, t, lang); c.restore(); subtitles(c, t, f['txt'][lang], f['dark'])
+def frames(n, ts, lang):
+    sf = sk.Surface(W, H)
+    for t in ts: draw(sf.getCanvas(), n, t, lang); yield sf.toarray(colorType=sk.kRGBA_8888_ColorType)
+if sys.argv[1] == 'sheet':
+    import cv2; n, lang, N = sys.argv[2], sys.argv[3], int(sys.argv[4]); e = F[n]['end']; f = [cv2.resize(a[:, :, 2::-1], (640, 360), interpolation=cv2.INTER_AREA) for a in frames(n, [e * (i + .5) / N for i in range(N)], lang)]; cv2.imwrite(sys.argv[5], np.vstack([np.hstack(f[i:i + 4]) for i in range(0, N, 4)]))
+else:
+    n, lang, out, crf = sys.argv[1:5]; N = int(F[n]['end'] * FPS)
+    p = subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgba -s {W}x{H} -r {FPS} -i - -vf scale=1600:900:flags=lanczos -c:v libx264 -preset medium -crf {crf} -threads 2 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart {out}'.split(), stdin=subprocess.PIPE)
+    for a in frames(n, [j / FPS for j in range(N)], lang): p.stdin.write(a.tobytes())
     p.stdin.close(); sys.exit(p.wait())
